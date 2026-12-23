@@ -1,4 +1,4 @@
-<img src="img/reloj.png" width="72" alt="">
+<img src="img/reloj-icono.png" width="72" alt="">
 
 # Reloj Moderno
 
