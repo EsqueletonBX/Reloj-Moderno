@@ -1790,10 +1790,15 @@ class App {
             DllCall("ShowWindow", "ptr", this.hwnd, "int", 9)
         if this.temaPend
             this.temaPend := false, Tema.Aplica(this.hwnd)
+        tap := !this.visible
+        if tap                                              ; tapada hasta que el dibujo llegó: sin un instante en blanco o vacío
+            this.Cubre(true)
         DllCall("ShowWindow", "ptr", this.hwnd, "int", 5), this.visible := true
         if (arriba = true)
             WinSetAlwaysOnTop(1, this.hwnd)
         this.Refresca()
+        if tap
+            DllCall("RedrawWindow", "ptr", this.hwnd, "ptr", 0, "ptr", 0, "uint", 0x0185), SetTimer(ObjBindMethod(this, "Destapa"), -60)
         if (this.idioma = "" && !this.dlg)                  ; la primera vez que se abre: que elija el idioma
             SetTimer(() => this.EligeIdioma(), -300)
         DllCall("SetForegroundWindow", "ptr", this.hwnd)
@@ -1801,10 +1806,18 @@ class App {
             try WinActivate("ahk_id " this.hwnd)
         this.CroTimer()
     }
+    static Cubre(si) {                                       ; DWMWA_CLOAK: Windows la oculta sin animación ni fondo blanco
+        try DllCall("dwmapi\DwmSetWindowAttribute", "ptr", this.hwnd, "uint", 13, "int*", si ? 1 : 0, "uint", 4)
+    }
+    ; se destapa recién cuando el primer dibujo ya llegó a la pantalla: antes se llegaba a ver un instante blanco o vacío
+    static Destapa() {
+        try DllCall("dwmapi\DwmFlush")
+        this.Cubre(false)
+    }
     static Oculta(*) {
         if this.grande
             this.PonGrande(false)
-        this.pop := 0, this.Ayuda(0), this.GuardaPos(), DllCall("ShowWindow", "ptr", this.hwnd, "int", 0), this.visible := false
+        this.pop := 0, this.Ayuda(0), this.GuardaPos(), this.Cubre(true), DllCall("ShowWindow", "ptr", this.hwnd, "int", 0), this.visible := false
         try this.GuardaCfg()
         this.CroTimer(), SetTimer(ObjBindMethod(Gfx, "Recorta"), -1500)
     }
