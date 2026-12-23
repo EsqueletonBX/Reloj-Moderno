@@ -3974,10 +3974,10 @@ class App {
     }
     static CambiaTenue() => (this.tenue := !this.tenue, this.Refresca())
     static VGrande(W, H) {
-        hh := A_Hour + 0, mm := A_Min + 0, this.minG := A_Min, c := this.tenue ? 0xFF8A3B32 : 0xFFEDEDED, c2 := this.tenue ? 0xFF4E2420 : 0xFF8C8C8C
+        hh := A_Hour + 0, mm := A_Min + 0, this.minG := A_Min, c := this.tenue ? 0xFF8A3B32 : 0xFFEDEDED, c2 := this.tenue ? 0xFF7A3530 : 0xFFC4C4C4, c3 := this.tenue ? 0xFF6A2E28 : 0xFF8E8E8E
         Gfx.Limpia(0xFF000000)
         this.Hit("g.fondo", 0, 0, W, H, 0, (x, y, d) => d ? this.PonGrande(false) : 0)
-        dx := Mod(mm * 7, 21) - 10, dy := Mod(mm * 11, 17) - 8      ; se corre un poquito cada minuto, para no marcar la pantalla
+        dx := 0, dy := 0                                    ; quieto: que no se mueva nada al cambiar el minuto
         t := this.HoraT(hh, mm), ap := this.AmPm(hh), tam := Min(W / 3.4, H / 2.3), tw := Gfx.MideC(t, tam, "d"), aw := ap = "" ? 0 : Gfx.Mide(ap, tam * 0.2) + tam * 0.08
         x0 := (W - tw - aw) / 2 + dx, y0 := H / 2 - tam * 0.78 + dy
         Gfx.TextoC(t, x0 - 20, y0, tw + 40, tam * 1.3, tam, c, 1, "d")
@@ -3989,9 +3989,9 @@ class App {
                 , Gfx.TextoC(this.CuandoT(pr.t), dx, y0 + tam * 1.56, W, tam * 0.24, tam * 0.1, c2, 1)
         for q in [["g.ten", "tenue", () => this.CambiaTenue()], ["g.sal", "cerrar", () => this.PonGrande(false)]] {
             bx := W - 112 + (A_Index - 1) * 52
-            this.Fondo(q[1], bx, 16, 44, 40, 8), Gfx.Icono(q[2], bx + 12, 24, 20, c2, 1.5), this.Hit(q[1], bx, 16, 44, 40, q[3])
+            this.Fondo(q[1], bx, 16, 44, 40, 8), Gfx.Icono(q[2], bx + 12, 24, 20, c3, 1.6), this.Hit(q[1], bx, 16, 44, 40, q[3])
         }
-        Gfx.Texto("Esc para salir · T para atenuar", 0, H - 40, W, 24, 12, this.tenue ? 0xFF2E1715 : 0xFF3A3A3A, 1)
+        Gfx.Texto("Esc para salir · T para atenuar", 0, H - 46, W, 28, 15, c3, 1)
     }
 
     ; ── Atajos de teclado ──────────────────────────────────────────────
