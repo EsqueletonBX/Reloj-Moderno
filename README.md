@@ -27,6 +27,17 @@ Al lado de cada ciudad, si allá es de día o de noche y cuántas horas de difer
 
 Enfoque alterna bloques de trabajo y descansos, y puede seguir solo de uno al otro.
 
+## Qué podés cambiar en Ajustes
+
+Las capturas están en tema oscuro con el color celeste, pero cada uno lo deja a su gusto. Ajustes se abre con el botón de arriba a la derecha.
+
+- **Sonido.** El sonido de las alarmas, los temporizadores y el enfoque, y cuánto tiempo suena si nadie lo apaga.
+- **Arranque y atajos.** Iniciar con Windows, y atajos propios para abrir el Reloj o empezar y pausar.
+- **Pantalla completa.** El reloj de mesa de luz y que la pantalla no se apague mientras está abierto.
+- **Apariencia.** Tema oscuro, claro o el de Windows. Color de acento: el de Windows o uno de los siete que trae (celeste, menta, violeta, rosa, naranja, rojo y amarillo). Material de la ventana: Mica, Mica Alt, Acrílico, Sólido o HyperGlass, con su transparencia, el color de fondo y el origen del efecto.
+- **Tamaño y letra.** El tamaño de la interfaz, la letra de los menús nítida o suave, y las animaciones.
+- **Idioma y actualizaciones.** Español o inglés, y cada cuánto busca una versión nueva.
+
 ## Cómo se instala
 
 1. Descargá `RelojModerno-Instalador.exe`.
@@ -60,11 +71,11 @@ Cada vez que los abrís se fijan si hay una versión nueva y te avisan. La insta
 
 **¿Qué datos envían?**
 
-Ninguno tuyo. Solo se conectan para ver si hay una versión nueva y, en la calculadora, para traer las cotizaciones.
+Ninguno tuyo. Solo se conectan para ver si hay una versión nueva y, en la calculadora, para traer las cotizaciones. En el Bloc Moderno, si usás las herramientas de escritura, el texto que elegís se abre en Copilot o ChatGPT, en tu navegador. Eso pasa solo cuando lo pedís.
 
 **¿Cuánta memoria usan?**
 
-Depende de lo que estés haciendo. Medido en una PC con un Intel N95: la Calculadora Moderna usa de 7 a 16 MB, el Bloc Moderno de 3 a 18 MB, la Grabadora Moderna de 1 a 18 MB, Ejecutar Moderno de 2 a 15 MB y el Reloj Moderno de 1 a 17 MB. Los números más bajos son con el programa quieto o minimizado. Los más altos son mientras usás Ajustes, que bajan solos unos segundos después de salir de ahí. Con archivos grandes o grabando, pueden usar algo más. En la misma PC, los programas que vienen instalados en Windows usaban bastante más: la Calculadora unos 37 MB, el Bloc de notas unos 78 MB, la Grabadora de sonidos unos 53 MB y el Reloj de 51 a 151 MB, según cuánto se usara.
+Depende de lo que estés haciendo. Medido en una PC con un Intel N95: la Calculadora Moderna usa de 7 a 20 MB, el Bloc Moderno de 3 a 18 MB, la Grabadora Moderna de 1 a 18 MB, Ejecutar Moderno de 2 a 15 MB y el Reloj Moderno de 1 a 17 MB. Los números más bajos son con el programa quieto o minimizado. Los más altos son mientras usás Ajustes, que bajan solos unos segundos después de salir de ahí. Con archivos grandes o grabando, pueden usar algo más. En la misma PC, los programas que vienen instalados en Windows usaban bastante más: la Calculadora unos 37 MB, el Bloc de notas unos 78 MB, la Grabadora de sonidos unos 53 MB y el Reloj de 51 a 151 MB, según cuánto se usara.
 
 **¿Qué necesito para usarlos?**
 
