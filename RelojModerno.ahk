@@ -3736,14 +3736,19 @@ class App {
             return ""
         return Format("{:04}{:02}{:02}{:02}{:02}{:02}", NumGet(l, 0, "ushort"), NumGet(l, 2, "ushort"), NumGet(l, 6, "ushort"), NumGet(l, 8, "ushort"), NumGet(l, 10, "ushort"), NumGet(l, 12, "ushort"))
     }
+    static todasTZ := ""
     static BuscaTZ(zona) {
-        b := Buffer(432, 0), i := 0
-        try loop 400 {                                      ; la lista de Windows, con los cambios de horario de cada año
-            if DllCall("advapi32\EnumDynamicTimeZoneInformation", "uint", i++, "ptr", b, "uint")
-                break
-            if (StrGet(b.Ptr + 172, 128, "UTF-16") = zona)
-                return b
+        if !this.todasTZ {                                  ; la lista de Windows se lee una sola vez: leerla por cada ciudad trababa la lista
+            this.todasTZ := Map(), i := 0
+            try loop 400 {
+                b := Buffer(432, 0)
+                if DllCall("advapi32\EnumDynamicTimeZoneInformation", "uint", i++, "ptr", b, "uint")
+                    break
+                this.todasTZ[StrGet(b.Ptr + 172, 128, "UTF-16")] := b
+            }
         }
+        if this.todasTZ.Has(zona)
+            return this.todasTZ[zona]
         try {                                               ; si no, la regla del registro
             t := RegRead("HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Time Zones\" zona, "TZI")
             if (StrLen(t) < 88)
@@ -3825,13 +3830,18 @@ class App {
             s := StrReplace(s, q[1], q[2])
         return s
     }
-    static Filtra() {
+    static filtroK := "", filtroL := ""
+    static Filtra() {                                       ; se guarda: antes se recalculaba en cada cuadro al desplazar la lista
+        k := Trim(this.eds["cbus"].t) "|" this.ciudades.Length "|" Tr("Agregar ciudad")
+        if (k == this.filtroK)
+            return this.filtroL
         t := this.SinTilde(Trim(this.eds["cbus"].t)), L := [], ya := Map()
         for c in this.ciudades
             ya[c.nom] := 1
         for q in this.lugares
             if (!ya.Has(q[1]) && (t = "" || InStr(this.SinTilde(q[1]), t) || InStr(this.SinTilde(Tr(q[1])), t)))
                 L.Push(q)
+        this.filtroK := k, this.filtroL := L
         return L
     }
     static AgregaCiudad(q) {
