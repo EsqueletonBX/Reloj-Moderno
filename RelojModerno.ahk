@@ -4099,6 +4099,7 @@ class App {
     }
 
     ; ── Pantalla completa ──────────────────────────────────────────────
+    static anchoTam := 0, anchoNum := 0, anchoDos := 0
     static minG := ""
     static PonGrande(on) {
         if (on = this.grande)
@@ -4124,9 +4125,21 @@ class App {
         Gfx.Limpia(0xFF000000)
         this.Hit("g.fondo", 0, 0, W, H, 0, (x, y, d) => d ? this.PonGrande(false) : 0)
         dx := 0, dy := 0                                    ; quieto: que no se mueva nada al cambiar el minuto
-        t := this.HoraT(hh, mm), ap := this.AmPm(hh), tam := Min(W / 3.4, H / 2.3), tw := Gfx.MideC(t, tam, "d"), aw := ap = "" ? 0 : Gfx.Mide(ap, tam * 0.2) + tam * 0.08
-        x0 := (W - tw - aw) / 2 + dx, y0 := H / 2 - tam * 0.78 + dy
-        Gfx.TextoC(t, x0 - 20, y0, tw + 40, tam * 1.3, tam, c, 1, "d")
+        t := this.HoraT(hh, mm), ap := this.AmPm(hh), tam := Min(W / 3.4, H / 2.3), aw := ap = "" ? 0 : Gfx.Mide(ap, tam * 0.2) + tam * 0.08
+        ; cada número ocupa el mismo ancho: si no, al aparecer un 1 (más angosto) se corría toda la hora
+        if (this.anchoTam != tam) {
+            this.anchoTam := tam, this.anchoNum := 0, this.anchoDos := Gfx.MideC(":", tam, "d")
+            loop 10
+                this.anchoNum := Max(this.anchoNum, Gfx.MideC(String(A_Index - 1), tam, "d"))
+        }
+        tw := 0
+        for ch in StrSplit(t)
+            tw += IsDigit(ch) ? this.anchoNum : ch = ":" ? this.anchoDos : Gfx.MideC(ch, tam, "d")
+        x0 := (W - tw - aw) / 2 + dx, y0 := H / 2 - tam * 0.78 + dy, xc := x0
+        for ch in StrSplit(t) {
+            cw := IsDigit(ch) ? this.anchoNum : ch = ":" ? this.anchoDos : Gfx.MideC(ch, tam, "d")
+            Gfx.TextoC(ch, xc - 20, y0, cw + 40, tam * 1.3, tam, c, 1, "d"), xc += cw
+        }
         if aw
             Gfx.Texto(ap, x0 + tw + tam * 0.08, y0 + tam * 0.78, aw + 40, tam * 0.4, tam * 0.2, c2)
         Gfx.TextoC(this.FechaT(A_Now), dx, y0 + tam * 1.3, W, tam * 0.26, tam * 0.13, c2, 1)
