@@ -1307,6 +1307,9 @@ class LenguaEn {
         m["Idioma de los menús y botones"] := "Language of menus and buttons"
         m["Buscar actualizaciones automáticamente"] := "Check for updates automatically"
         m["Material de la ventana"] := "Window material"
+        m["Origen del efecto"] := "Effect source"
+        m["Todos los materiales, menos Sólido, muestran tu fondo desenfocado"] := "All materials except Solid show your blurred wallpaper"
+        m["Automático elige lo mejor para cada material"] := "Automatic chooses the best for each material"
         m["Tono liso, sin transparencia"] := "Plain color, no transparency"
         m["Tono liso: tu Windows no está mostrando la transparencia"] := "Plain color: your Windows is not showing transparency"
         m["Dibujado por el programa con tu fondo de pantalla"] := "Drawn by the app using your wallpaper"
@@ -1873,7 +1876,7 @@ class App {
     static Lee() {
         f := this.dir "\config.ini", L := (k, d) => IniRead(f, "general", k, d)
         this.idioma := L("idioma", ""), Lengua.Pon(this.idioma = "" ? Lengua.Sistema() : this.idioma)   ; vacío: todavía no lo eligió
-        Tema.material := L("material", "Acrílico"), Tema.modo := L("tema", "Sistema"), Tema.acento := L("acento", "Sistema"), Tema.intens := L("intensidad", "Normal"), Tema.tono := L("tono", "") = "Grafito" ? "Grafito" : "Predeterminado"
+        Tema.motor := L("motor", "Automático"), Tema.motor := Tema.motor = "Windows" || Tema.motor = "Fondo de pantalla" ? Tema.motor : "Automático", Tema.material := L("material", "Acrílico"), Tema.modo := L("tema", "Sistema"), Tema.acento := L("acento", "Sistema"), Tema.intens := L("intensidad", "Normal"), Tema.tono := L("tono", "") = "Grafito" ? "Grafito" : "Predeterminado"
         Tema.material := Tema.materiales[this.Ind(Tema.materiales, Tema.material, 3)]
         Tema.LeeVidrio(L)
         if (Tema.acento != "Sistema" && !Tema.colores.Has(Tema.acento))
@@ -1896,7 +1899,7 @@ class App {
         if !FileExist(f)
             FileAppend("", f, "UTF-16")
         this.GuardaPos()
-        d := Map("material", Tema.material, "tema", Tema.modo, "acento", Tema.acento, "intensidad", Tema.intens, "tono", Tema.tono, "letra", Gfx.letra, "interfaz", this.escala
+        d := Map("motor", Tema.motor, "material", Tema.material, "tema", Tema.modo, "acento", Tema.acento, "intensidad", Tema.intens, "tono", Tema.tono, "letra", Gfx.letra, "interfaz", this.escala
             , "idioma", this.idioma, "h24", this.h24 ? 1 : 0, "sonido", this.sonidoDef, "sonar", this.sonar, "seccion", this.sec, "x", this.winX, "y", this.winY
             , "flotante", Flota.que, "flotX", Flota.x, "flotY", Flota.y, "atajoAbre", this.atajoAbre, "atajoPlay", this.atajoPlay)
         for k in this.llaves
@@ -3220,6 +3223,9 @@ class App {
         Gfx.Punto(x + (on ? 31 : 11), y + 11, on ? 7 : 6, on ? P.enAcento : P.texto2)
         this.Hit(id, x - 4, y - 6, 50, 34, fn)
     }
+    static PonMotor(i, *) {
+        Tema.motor := this.origenes[i], Tema.falla := false, Papel.clave := "", this.AplicaTema()
+    }
     static PonTema(k, L, i) {
         Tema.%k% := L[i], this.AplicaTema()
     }
@@ -4201,7 +4207,7 @@ class App {
     }
 
     ; ── Ajustes ────────────────────────────────────────────────────────
-    static modos := ["Sistema", "Oscuro", "Claro"], intensidades := ["Más transparente", "Normal", "Más opaco"], zooms := [90, 100, 110, 125]
+    static modos := ["Sistema", "Oscuro", "Claro"], intensidades := ["Más transparente", "Normal", "Más opaco"], origenes := ["Automático", "Windows", "Fondo de pantalla"], zooms := [90, 100, 110, 125]
     static sonarV := [1, 3, 5, 10, 15, 30], sonarL := ["1 minuto", "3 minutos", "5 minutos", "10 minutos", "15 minutos", "30 minutos"]
     static VAjus(x, y, w, h) {
         P := Tema.P, an := Min(760, w - 40), xi := x + (w - an) / 2, wi := an, cw := Min(220, wi * 0.4)
@@ -4234,6 +4240,7 @@ class App {
         S("Apariencia")
         K("amat", F("Material de la ventana", Tema.material = "Sólido" ? "Tono liso, sin transparencia" : Tema.plano ? (Tema.material = "Acrílico" && Tema.motor = "Automático" && !Tema.SinTransp() ? "Gris acrílico liso, igual que en rustyfiles" : "Tono liso: tu Windows no está mostrando la transparencia") : Tema.falso ? (Papel.Vivo() ? "Vidrio en vivo: se ve lo que hay detrás de la ventana" : "Dibujado por el programa con tu fondo de pantalla") : "Dibujado por Windows"), Tema.materiales, this.Ind(Tema.materiales, Tema.material), ObjBindMethod(this, "PonTema", "material", Tema.materiales))
         K("aton", F("Color de fondo", Tema.opaco && Tema.P.oscuro ? "El de cada material, o el gris azulado del tema graphite de rustyfiles" : "Se nota en el tema oscuro y con el fondo liso"), Tema.tonos, this.Ind(Tema.tonos, Tema.tono), ObjBindMethod(this, "PonTema", "tono", Tema.tonos))
+        K("amot", F("Origen del efecto", Tema.motor = "Fondo de pantalla" ? "Todos los materiales, menos Sólido, muestran tu fondo desenfocado" : "Automático elige lo mejor para cada material"), this.origenes, this.Ind(this.origenes, Tema.motor), ObjBindMethod(this, "PonMotor"))
         K("aint", F("Transparencia", Tema.opaco ? "Con este material no cambia nada: el fondo es liso" : "Cuánto se ve lo que hay detrás"), this.intensidades, this.Ind(this.intensidades, Tema.intens), ObjBindMethod(this, "PonTema", "intens", this.intensidades))
         if (Tema.material = "HyperGlass" && !Tema.plano) {   ; HyperGlass: los mismos ajustes que rustyfiles
             K("avmo", F("Motor del vidrio", Tema.vidrioWin ? Tema.porque : "Propio: todos los ajustes, quieto al arrastrar"), ["Windows", "Propio"], Tema.vidrioWin ? 1 : 2, (i) => this.PonVidrio("vidrioWin", i = 1))
