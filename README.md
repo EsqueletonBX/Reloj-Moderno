@@ -71,7 +71,7 @@ Cada vez que los abrís se fijan si hay una versión nueva y te avisan. La insta
 
 **¿Qué datos envían?**
 
-Ninguno tuyo. Solo se conectan para ver si hay una versión nueva y, en la calculadora, para traer las cotizaciones. En el Bloc Moderno, si usás las herramientas de escritura, el texto que elegís se abre en Copilot o ChatGPT, en tu navegador. Eso pasa solo cuando lo pedís.
+Ninguno tuyo. Solo se conectan para ver si hay una versión nueva y, en la calculadora, para traer las cotizaciones. En el Bloc Moderno, si usás el lápiz de las herramientas de escritura, el texto que elegís se manda a una IA gratis (Pollinations) o, si pusiste tu clave, a Google Gemini. Si no responden, se abre en Copilot o ChatGPT, en tu navegador. Eso pasa solo cuando lo pedís, y en el plan gratis esos servicios pueden usar el texto para mejorar sus modelos.
 
 **¿Cuánta memoria usan?**
 
